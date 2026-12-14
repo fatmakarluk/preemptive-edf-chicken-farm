@@ -1,8 +1,8 @@
 public class Chicken extends Thread {
     private final int id;
-    private final int maxEatTime;      // Ci (saniye)
-    private final int maxFullTime;     // Ti (saniye)
-    private final int maxStarveTime;   // Si (saniye)
+    private final int maxEatTime;      
+    private final int maxFullTime;     
+    private final int maxStarveTime;   
 
     private volatile ChickenState state;
     private volatile long phaseStartTimeMs;

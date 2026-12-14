@@ -24,10 +24,10 @@ public class FarmGUI extends JFrame implements SimulationController.SimulationLi
         setTitle("Preemptive EDF Tavuk Çiftliği Simülasyonu - " + scenarioTitle);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(1280, 720);
-        setLocationRelativeTo(null); // Pencereyi ekranın ortasında aç
+        setLocationRelativeTo(null); 
         setLayout(new BorderLayout(10, 10));
 
-        // ÜST BİLGİ PANELİ (Süre ve Özet İstatistik)
+        
         JPanel topHeader = new JPanel(new GridLayout(1, 2, 10, 0));
         topHeader.setBackground(new Color(44, 62, 80));
         topHeader.setBorder(BorderFactory.createEmptyBorder(12, 20, 12, 20));
@@ -44,7 +44,7 @@ public class FarmGUI extends JFrame implements SimulationController.SimulationLi
         topHeader.add(statsLabel);
         add(topHeader, BorderLayout.NORTH);
 
-        // ORTA ALAN: 10 Tavuk Paneli (2 satır x 5 sütun düzeni)
+        
         JPanel gridPanel = new JPanel(new GridLayout(2, 5, 10, 10));
         gridPanel.setBorder(BorderFactory.createEmptyBorder(10, 15, 15, 15));
         gridPanel.setBackground(new Color(245, 246, 250));
@@ -60,7 +60,7 @@ public class FarmGUI extends JFrame implements SimulationController.SimulationLi
 
     @Override
     public void onTick(int currentSecond) {
-        // Swing güncellemelerini güvenli EDT thread'ine devrediyoruz
+        
         SwingUtilities.invokeLater(() -> {
             timerLabel.setText("Süre: " + currentSecond + " / " + SimulationController.SIMULATION_DURATION + " sn");
 
@@ -85,7 +85,7 @@ public class FarmGUI extends JFrame implements SimulationController.SimulationLi
         SwingUtilities.invokeLater(() -> {
             timerLabel.setText("Süre: 90 / 90 sn (TAMAMLANDI)");
 
-            // 90 saniye dolduğunda yeni bir pencerede Doygunluk Grafiğini aç
+            
             JFrame graphFrame = new JFrame("90 Saniyelik Tavuk Doygunluk Grafiği");
             graphFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
             graphFrame.add(new SaturationGraphPanel(saturationHistory));

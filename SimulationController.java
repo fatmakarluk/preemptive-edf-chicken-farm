@@ -2,7 +2,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SimulationController extends Thread {
-    public static final int SIMULATION_DURATION = 90; // 90 saniye
+    public static final int SIMULATION_DURATION = 90; 
 
     private final List<Chicken> chickens;
     private final FeederMonitor monitor;
@@ -29,7 +29,7 @@ public class SimulationController extends Thread {
 
     @Override
     public void run() {
-        // Grafik verisi tavuk sayısına göre ayrılır (10'a sabitlenmez)
+        
         saturationHistory = new double[chickens.size()][SIMULATION_DURATION + 1];
 
         running = true;
@@ -37,7 +37,7 @@ public class SimulationController extends Thread {
         monitor.setSimulationStart(startTimeMs);
         monitor.expectInitialRequests(chickens.size());
 
-        // Önce TÜM saatleri eşitle, SONRA thread'leri başlat
+        
         for (Chicken c : chickens) c.syncStartClock(startTimeMs);
         for (Chicken c : chickens) c.start();
 
@@ -52,15 +52,15 @@ public class SimulationController extends Thread {
                 long elapsedMs = System.currentTimeMillis() - startTimeMs;
                 int currentSecond = (int) (elapsedMs / 1000L);
 
-                // Her tam saniye geçişinde grafik verisini kaydet.
-                // NOT: Ölüm tespiti artık burada YAPILMAZ. Ölümü yalnızca monitör (kilit altında)
-                // belirler; aksi halde kilitsiz yazma yarışı (race condition) oluşurdu.
+                
+                
+                
                 while (lastRecordedSecond < currentSecond && lastRecordedSecond < SIMULATION_DURATION) {
                     lastRecordedSecond++;
                     recordCurrentSaturation(lastRecordedSecond);
                 }
 
-                // Arayüzü ~100 ms'de bir güncelle
+                
                 if (listener != null && elapsedMs - lastGuiMs >= 100) {
                     lastGuiMs = elapsedMs;
                     listener.onTick(Math.min(SIMULATION_DURATION, currentSecond));
@@ -68,7 +68,7 @@ public class SimulationController extends Thread {
 
                 if (elapsedMs >= SIMULATION_DURATION * 1000L) break;
 
-                Thread.sleep(20); // saniye sınırını ~20 ms hassasiyetle yakala
+                Thread.sleep(20); 
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();

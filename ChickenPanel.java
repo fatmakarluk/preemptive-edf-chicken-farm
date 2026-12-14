@@ -27,7 +27,7 @@ public class ChickenPanel extends JPanel {
                 BorderFactory.createEmptyBorder(10, 10, 10, 10)
         ));
 
-        // ÜST KISIM: Tavuk ID, C-T-S parametreleri ve Renkli Durum Rozeti
+        
         JPanel topPanel = new JPanel(new GridLayout(2, 1, 2, 4));
         topPanel.setOpaque(false);
 
@@ -42,7 +42,7 @@ public class ChickenPanel extends JPanel {
 
         statusLabel = new JLabel("TOK", SwingConstants.CENTER);
         statusLabel.setFont(new Font("SansSerif", Font.BOLD, 13));
-        statusLabel.setOpaque(true); // Rozet arka plan rengi görünsün
+        statusLabel.setOpaque(true); 
         statusLabel.setForeground(Color.WHITE);
         statusLabel.setBorder(BorderFactory.createEmptyBorder(3, 8, 3, 8));
 
@@ -50,13 +50,13 @@ public class ChickenPanel extends JPanel {
         topPanel.add(statusLabel);
         add(topPanel, BorderLayout.NORTH);
 
-        // ORTA KISIM: 3 Ayrı Pürüzsüz Progress Bar
+        
         JPanel barsPanel = new JPanel(new GridLayout(3, 1, 4, 6));
         barsPanel.setOpaque(false);
 
-        eatBar = createStyledBar(0, chicken.getMaxEatTime(), new Color(13, 110, 253));       // Canlı Mavi
-        fullBar = createStyledBar(0, chicken.getMaxFullTime(), new Color(25, 135, 84));     // Canlı Yeşil
-        starveBar = createStyledBar(0, chicken.getMaxStarveTime(), new Color(220, 53, 69)); // Canlı Kırmızı
+        eatBar = createStyledBar(0, chicken.getMaxEatTime(), new Color(13, 110, 253));       
+        fullBar = createStyledBar(0, chicken.getMaxFullTime(), new Color(25, 135, 84));     
+        starveBar = createStyledBar(0, chicken.getMaxStarveTime(), new Color(220, 53, 69)); 
 
         barsPanel.add(wrapWithLabel("Yeme İlerlemesi:", eatBar));
         barsPanel.add(wrapWithLabel("Kalan Tokluk:", fullBar));
@@ -75,16 +75,16 @@ public class ChickenPanel extends JPanel {
         bar.setFont(new Font("SansSerif", Font.BOLD, 11));
         bar.setBorder(BorderFactory.createLineBorder(new Color(180, 180, 180), 1));
 
-        // Pürüzsüz düz dolum ve okunaklı yazı rengi için BasicProgressBarUI
+        
         bar.setUI(new BasicProgressBarUI() {
             @Override
             protected Color getSelectionBackground() {
-                return Color.BLACK; // Dolmamış kısımdaki yazı rengi
+                return Color.BLACK; 
             }
 
             @Override
             protected Color getSelectionForeground() {
-                return Color.WHITE; // Dolmuş kısımdaki yazı rengi
+                return Color.WHITE; 
             }
         });
         return bar;
@@ -104,24 +104,24 @@ public class ChickenPanel extends JPanel {
     public void updatePanel() {
         ChickenState currentState = chicken.getChickenState();
 
-        // Kart arka planı ve rozet rengini güncelle
+        
         setBackground(currentState.getBackgroundColor());
         statusLabel.setBackground(currentState.getBadgeColor());
         statusLabel.setText(currentState.getDisplayName());
 
-        // 1. Yeme Barı
+        
         int eaten = chicken.getEatenTime();
         int maxEat = chicken.getMaxEatTime();
         eatBar.setValue(eaten);
         eatBar.setString(eaten + " / " + maxEat + " sn");
 
-        // 2. Kalan Tokluk Barı
+        
         int remFull = chicken.getRemainingFullTime();
         int maxFull = chicken.getMaxFullTime();
         fullBar.setValue(remFull);
         fullBar.setString(remFull + " / " + maxFull + " sn");
 
-        // 3. Ölüm Eşiği Geri Sayımı Barı
+        
         int remStarve = chicken.getRemainingStarveTime();
         int maxStarve = chicken.getMaxStarveTime();
         starveBar.setValue(remStarve);
