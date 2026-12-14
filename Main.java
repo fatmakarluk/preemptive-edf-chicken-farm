@@ -4,18 +4,17 @@ public class Main {
     public static void main(String[] args) {
         // Senaryo 1 için false, Senaryo 2 (Tavuk 0, 2, 8 S değerleri düşürülmüş) için true yapın
         boolean useModifiedSet = false;
-
         int[][] chickenParams = {
-                {14, 5, 6}, // Tavuk 0
-                {6,  5, 4}, // Tavuk 1
-                {12, 6, 7}, // Tavuk 2
-                {5,  5, 3}, // Tavuk 3
-                {15, 4, 6}, // Tavuk 4
-                {7,  6, 4}, // Tavuk 5
-                {10, 4, 3}, // Tavuk 6
-                {4,  4, 3}, // Tavuk 7
-                {12, 5, 5}, // Tavuk 8
-                {7,  5, 4}  // Tavuk 9
+                {15, 20, 25}, // Tavuk 0
+                {4,  15,  6}, // Tavuk 1
+                {12, 25, 22}, // Tavuk 2
+                {5,  12,  7}, // Tavuk 3
+                {15, 30, 28}, // Tavuk 4
+                {6,  18,  8}, // Tavuk 5
+                {10, 22, 15}, // Tavuk 6
+                {3,  10,  4}, // Tavuk 7
+                {14, 28, 24}, // Tavuk 8
+                {7,  19, 10}  // Tavuk 9
         };
         String scenarioTitle = "Senaryo 1 (Orijinal Veri Seti)";
 
